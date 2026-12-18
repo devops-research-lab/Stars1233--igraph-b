@@ -56,7 +56,7 @@ jobs:
 
         '
     - name: Restore cache
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v6
       with:
         path: /home/runner/rootfs/alpine-latest-${{ matrix.arch }}/home/runner/.ccache
         key: ${{ steps.ccache-prepare.outputs.key }}
@@ -75,7 +75,7 @@ jobs:
       continue-on-error: true
       run: ccache -s
     - name: Cache
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v6
       with:
         path: /home/runner/rootfs/alpine-latest-${{ matrix.arch }}/home/runner/.ccache
         key: ${{ steps.ccache-prepare.outputs.key }}
