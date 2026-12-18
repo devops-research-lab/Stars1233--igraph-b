@@ -68,7 +68,7 @@ jobs:
       run: ccache -sv
     - name: Generate Artifacts upon Failure
       if: ${{ failure() }}
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: failure-${{ matrix.arch }}-${{ matrix.shared_libs }}
         path: 'build-${{ matrix.arch }}/tests/*
